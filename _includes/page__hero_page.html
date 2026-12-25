@@ -9,33 +9,27 @@
 <div class="page__hero--overlay hero-media">
   <div class="hero-media__visual" aria-hidden="true">
     <picture class="hero-media__fallback-wrap">
-      <source media="(max-width: 800px)" srcset="/assets/images/hero/hero-fallback-mobile.webp">
+      <source media="(max-width: 549px)" srcset="/assets/images/hero/hybrid-portrait.webp"
+              data-video="/assets/video/hybrid-portrait.mp4">
+      <source media="(max-width: 1151px)" srcset="/assets/images/hero/hybrid-square.webp"
+              data-video="/assets/video/hybrid-square.mp4">
       <img
         class="hero-media__fallback"
-        src="/assets/images/hero/hero-fallback-desktop.webp"
+        src="/assets/images/hero/hybrid-wide.webp"
+        data-video="/assets/video/hybrid-wide.mp4"
         alt=""
         fetchpriority="high"
         loading="eager"
         decoding="async"
       >
     </picture>
-    <video
-      class="hero-media__video"
-      autoplay
-      muted
-      loop
-      playsinline
-      preload="none"
-      data-src-mobile="/assets/video/hero-endurance.mp4"
-      data-src-desktop="/assets/video/hero-endurance-desktop.mp4"
-    >
-    </video>
+    <video class="hero-media__video" muted loop playsinline preload="none"></video>
     <span class="hero-media__veil"></span>
   </div>
 
   <div class="wrapper hero-onepager">
     <h1 class="hero-onepager__headline">
-      Für Endurance und Hybrid Athleten:<br> <span class="hero-highlight">In 90 Tagen zu deiner neuen Bestform.</span><br> Mit maximal 15 Minuten Zeitaufwand pro Tag.
+      Für Hybrid und Endurance Athleten:<br> <span class="hero-highlight">In 90 Tagen zu deiner neuen Bestform.</span><br> Mit maximal 15 Minuten Zeitaufwand pro Tag.
     </h1>
     <p class="hero-onepager__subline">
       Evidenzbasierte Sporternährung mit <br><span class="hero-onepager__signature">Lynn Starke</span>
@@ -46,4 +40,11 @@
       Jetzt deinen kostenlosen Performance-Check sichern
     </a>
   </div>
+
+  <button class="hero-media__toggle" type="button" aria-label="Hintergrundvideo abspielen" hidden>
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+      <path class="hero-media__play" d="M7 4.5v15L19 12z"/>
+      <path class="hero-media__pause" d="M6 5h4v14H6zm8 0h4v14h-4z"/>
+    </svg>
+  </button>
 </div>

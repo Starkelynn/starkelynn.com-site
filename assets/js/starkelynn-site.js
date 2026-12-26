@@ -232,14 +232,11 @@
 
     var visual = hero.querySelector(".hero-media__visual");
     var video = hero.querySelector("video");
-    var toggle = hero.querySelector(".hero-media__toggle");
     var poster = hero.querySelector("picture img");
     var sources = hero.querySelectorAll("picture source");
     var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     var connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
     var inView = !("IntersectionObserver" in window);
-    var paused = false;
-    var optedIn = false;
     var failed = false;
     var request = 0;
 
@@ -267,14 +264,14 @@
       return poster.dataset.video;
     }
 
-    function updateControl() {
-      var playing = !video.paused && !failed;
-      toggle.classList.toggle("is-playing", playing);
-      toggle.setAttribute("aria-label", playing ? "Hintergrundvideo pausieren" : "Hintergrundvideo abspielen");
+    function showPoster() {
+      failed = true;
+      visual.classList.remove("is-video-ready");
     }
 
     function reveal() {
-      if (video.readyState >= 2 && !failed && video.getAttribute("src") === sourceForScreen()) {
+      // A final timeupdate after pause must not cover the reduced-motion poster.
+      if (!video.paused && video.readyState >= 2 && !failed && video.getAttribute("src") === sourceForScreen()) {
         visual.classList.add("is-video-ready");
       }
     }
@@ -285,10 +282,10 @@
       var conserve = motion.matches || (connection &&
         (connection.saveData || /^(slow-)?2g$/.test(connection.effectiveType)));
 
-      if (changed || (conserve && !optedIn)) {
+      if (changed || conserve) {
         visual.classList.remove("is-video-ready");
       }
-      if (!inView || document.hidden || paused || failed || (conserve && !optedIn)) {
+      if (!inView || document.hidden || failed || conserve) {
         request++;
         video.pause();
         return;
@@ -305,8 +302,7 @@
         play.catch(function () {
           // A newer source or a visibility change can cancel a pending play().
           if (id === request) {
-            paused = true;
-            updateControl();
+            showPoster();
           }
         });
       }
@@ -316,7 +312,6 @@
     video.defaultMuted = true;
     video.playsInline = true;
     video.addEventListener("playing", function () {
-      updateControl();
       if (video.requestVideoFrameCallback) {
         video.requestVideoFrameCallback(reveal);
       } else {
@@ -328,26 +323,11 @@
         reveal();
       }
     });
-    video.addEventListener("pause", updateControl);
-    video.addEventListener("error", function () {
-      failed = true;
-      visual.classList.remove("is-video-ready");
-      toggle.hidden = true;
-    });
-    toggle.addEventListener("click", function () {
-      paused = !video.paused;
-      optedIn = !paused;
-      sync();
-    });
-    toggle.hidden = false;
+    video.addEventListener("error", showPoster);
 
-    function preferenceChanged() {
-      optedIn = false;
-      sync();
-    }
-    listen(motion, preferenceChanged);
+    listen(motion, sync);
     if (connection && connection.addEventListener) {
-      connection.addEventListener("change", preferenceChanged);
+      connection.addEventListener("change", sync);
     }
     document.addEventListener("visibilitychange", sync);
     window.addEventListener("pageshow", sync);

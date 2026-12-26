@@ -333,13 +333,7 @@ section.alternative-color {
 
 .hero-media__veil {
   z-index: 3;
-  /* Keep the edges open and shield the centered copy from the gym windows. */
-  background: rgba(18, 21, 16, 0.56);
-  background:
-    radial-gradient(ellipse 52% 17% at 50% 62%, rgba(12, 14, 10, 0.65), transparent),
-    linear-gradient(to bottom, rgba(18, 21, 16, 0.15), rgba(18, 21, 16, 0.57) 19%,
-      rgba(18, 21, 16, 0.51) 37%, rgba(18, 21, 16, 0.45) 47%,
-      rgba(18, 21, 16, 0.55) 60%, rgba(18, 21, 16, 0.6) 79%, rgba(18, 21, 16, 0.14));
+  background: rgba(18, 21, 16, 0.6);
 }
 
 /* Protect the overhead bar on very wide screens. */
@@ -348,42 +342,6 @@ section.alternative-color {
   .hero-media__video {
     object-position: 50% max(50%, -9.1vw);
   }
-}
-
-.hero-media__toggle {
-  position: absolute;
-  right: clamp(12px, 2vw, 32px);
-  bottom: clamp(12px, 2vw, 32px);
-  z-index: 4;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 1px solid rgba(245, 243, 234, 0.6);
-  border-radius: 50%;
-  color: var(--sl-color-hero-text);
-  background: rgba(18, 21, 16, 0.58);
-  cursor: pointer;
-}
-
-.hero-media__toggle svg {
-  display: block;
-  margin: auto;
-}
-
-.hero-media__toggle:hover,
-.hero-media__toggle:focus-visible {
-  background: var(--sl-color-panel-dark-2);
-  border-color: currentColor;
-}
-
-.hero-media__toggle:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
-}
-
-.hero-media__toggle:not(.is-playing) .hero-media__pause,
-.hero-media__toggle.is-playing .hero-media__play {
-  display: none;
 }
 
 .hero-media .wrapper {
